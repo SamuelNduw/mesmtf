@@ -1,27 +1,5 @@
 import React, { useMemo, useState } from "react";
 
-/**
- * PatientDashboard.jsx
- * ------------------------------------------------------------
- * Drop this file in `src/pages/PatientDashboard.jsx` and route to it.
- * Tailwind classes only; no external UI libs required.
- * All sections match the requested spec:
- * - Profile Overview (with quick stats)
- * - Medical Records (table + PDF download stub)
- * - Appointments (search doctors, book/modify/cancel)
- * - Diagnosis (AI Doctor form)
- * - Treatment & Prescriptions (list + simple calendar)
- * - Pharmacy Access (prescription statuses)
- * - Reports (print/download stubs)
- *
- * Notes for integration:
- * - Replace mock data & stubs under the `// API STUBS` region.
- * - Wire to your Django REST endpoints, e.g. using fetch/axios.
- */
-
-// -------------------------
-// API STUBS (replace later)
-// -------------------------
 const api = {
   getMe: async () => ({
     id: "P-123456",
@@ -62,9 +40,7 @@ const api = {
   ]),
 };
 
-// ---------------------------------
-// Small building blocks / primitives
-// ---------------------------------
+
 function Card({ children, className = "" }) {
   return (
     <div className={`rounded-2xl border border-slate-200 bg-white shadow-sm ${className}`}>
@@ -119,15 +95,11 @@ function GhostButton({ children, className = "", ...props }) {
   );
 }
 
-// ----------------
-// Utility helpers
-// ----------------
+
 const monthName = (iso) => new Date(iso + "-01").toLocaleString(undefined, { month: "long", year: "numeric" });
 const fmtDate = (d) => new Date(d).toLocaleDateString();
 
-// -------------------------
-// Patient Dashboard (page)
-// -------------------------
+
 export default function PatientDashboard() {
   const [me, setMe] = useState(null);
   const [records, setRecords] = useState([]);
@@ -183,7 +155,6 @@ export default function PatientDashboard() {
   }
 
   function runDiagnosis() {
-    // Very simple rule mock for demo purposes
     const s = diagnosis.symptoms.toLowerCase();
     let result = "Other";
     if (/(fever|chills).*mosquito|malaria/.test(s)) result = "Malaria";
@@ -449,29 +420,3 @@ export default function PatientDashboard() {
   );
 }
 
-// -------------------------
-// Example routing snippet
-// -------------------------
-// In your `src/main.jsx`:
-//
-// import React from 'react'
-// import ReactDOM from 'react-dom/client'
-// import { BrowserRouter, Routes, Route } from 'react-router-dom'
-// import PatientDashboard from './pages/PatientDashboard.jsx'
-// import './index.css'
-//
-// ReactDOM.createRoot(document.getElementById('root')).render(
-//   <React.StrictMode>
-//     <BrowserRouter>
-//       <Routes>
-//         <Route path="/" element={<PatientDashboard />} />
-//       </Routes>
-//     </BrowserRouter>
-//   </React.StrictMode>,
-// )
-//
-// Tailwind setup (vite):
-// - npm i -D tailwindcss postcss autoprefixer
-// - npx tailwindcss init -p
-// - tailwind.config.js: content: ["./index.html","./src/**/*.{js,jsx,ts,tsx}"]
-// - src/index.css: @tailwind base; @tailwind components; @tailwind utilities;

@@ -1,24 +1,6 @@
 import React from "react";
 
-/**
- * DoctorDashboard.jsx
- * ------------------------------------------------------------
- * Drop this file in `src/pages/DoctorDashboard.jsx` and route to it.
- * Tailwind-only, no external UI libs.
- * Sections:
- * - Profile Overview (ID, specialization, schedule, quick stats)
- * - Appointments (today list + actions Confirm/Cancel/Reschedule)
- * - Patient Records (search + view/update notes)
- * - Diagnosis Module (enter symptoms, confirm/override AI result)
- * - Treatment & Prescriptions (create and submit to Pharmacy)
- * - Reporting (export summaries)
- *
- * Replace API STUBS with your Django REST calls.
- */
 
-// -------------------------
-// API STUBS (fixed warnings)
-// -------------------------
 const api = {
 getMe: async () => ({
 id: "D-79012",
@@ -41,9 +23,10 @@ const all = [
 ];
 return all.filter((p) => p.name.toLowerCase().includes(q.toLowerCase()) || p.id.toLowerCase().includes(q.toLowerCase()));
 },
-// Prefix params with _ to silence unused variable warnings
+
+
 getPatientRecord: async (_patientId) => {
-    void _patientId; // <-- marks param as used for TS
+    void _patientId; 
     return {
       id: "stub",
       allergies: ["Penicillin"],
@@ -69,9 +52,7 @@ return { ai: "Other" };
   },
 };
 
-// ---------------------------------
-// Small building blocks / primitives
-// ---------------------------------
+
 function Card({ children, className = "" }) {
   return <div className={`rounded-2xl border border-slate-200 bg-white shadow-sm ${className}`}>{children}</div>;
 }
@@ -468,6 +449,3 @@ export default function DoctorDashboard() {
   );
 }
 
-// Routing example (in src/main.jsx)
-// import DoctorDashboard from './pages/DoctorDashboard.jsx'
-// <Route path="/doctor" element={<DoctorDashboard/>} />
