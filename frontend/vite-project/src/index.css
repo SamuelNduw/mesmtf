@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* small base reset */
+@layer base {
+  html, body, #root { height: 100%; margin: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #f8fafc;
+    color: #0f172a;
+  }
+}
+
+/* simple container utility for this demo */
+.container-max { max-width: 1200px; margin-left: auto; margin-right: auto; }
+
+
+/* ===== slide-in modal + helpers for notes/prescription ===== */
+
+/* slide panel */
+.slide-panel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  height: 100vh;
+  width: min(520px, 95vw);
+  max-width: 520px;
+  transform: translateX(100%);
+  transition: transform 320ms cubic-bezier(.2,.9,.2,1);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+}
+.slide-panel.open {
+  transform: translateX(0%);
+}
+
+/* overlay behind slide panel */
+.slide-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 50;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.slide-overlay.open {
+  opacity: 1;
+}
+
+/* small utilities */
+.kv { display:flex; gap:0.75rem; align-items:center; }
+.kv dt { color:#334155; font-weight:600; font-size:.9rem }
+.kv dd { color:#475569; margin:0; font-size:.9rem }
