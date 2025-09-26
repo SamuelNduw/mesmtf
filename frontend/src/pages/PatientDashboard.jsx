@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { NavLink, Outlet } from "react-router-dom";
 
 const api = {
   getMe: async () => ({
@@ -183,22 +184,29 @@ export default function PatientDashboard() {
         {/* Sidebar */}
         <aside className="lg:col-span-3">
           <Card className="p-4">
-            <nav className="flex flex-col gap-1">
-              {[
-                "Dashboard",
-                "Medical Records",
-                "Appointments",
-                "Diagnosis",
-                "Treatment & Prescriptions",
-                "Pharmacy",
-                "Reports",
-              ].map((item) => (
-                <button key={item} className="group flex items-center justify-between rounded-xl px-3 py-2 text-left text-sm text-slate-700 transition hover:bg-slate-50">
-                  <span className="font-medium group-hover:text-slate-900">{item}</span>
-                  <span className="text-slate-400">›</span>
-                </button>
-              ))}
-            </nav>
+          <nav className="flex flex-col gap-1">
+            {[
+              { to: "/records", label: "Medical Records" },
+              { to: "/appointments", label: "Appointments" },
+              { to: "/diagnosis", label: "Diagnosis" },
+              { to: "/prescriptions", label: "Treatment & Prescriptions" },
+              { to: "/pharmacy", label: "Pharmacy" },
+              { to: "/reports", label: "Reports" },
+            ].map((l) => (
+              <NavLink
+                key={l.to}
+                to={l.to} // <-- relative to /patient
+                className={({ isActive }) =>
+                  `group flex items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition ${
+                    isActive ? "bg-blue-50 text-blue-700" : "text-slate-700 hover:bg-slate-50"
+                  }`
+                }
+              >
+                <span className="font-medium group-hover:text-slate-900">{l.label}</span>
+                <span className="text-slate-400">›</span>
+              </NavLink>
+            ))}
+          </nav>
           </Card>
         </aside>
 
